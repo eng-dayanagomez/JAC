@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAC JS6 PHEV - Híbrido Enchufable | Solicita tu cotización</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --jac-dark: #0a0f1a;
+    --jac-blue: #1a9cbf;
+    --jac-blue-light: #2ec4e6;
+    --jac-blue-glow: rgba(26, 156, 191, 0.35);
+    --jac-cyan: #5de0f7;
+    --jac-white: #f0f4f8;
+    --jac-gray: #8a9ab5;
+    --jac-card-bg: rgba(255, 255, 255, 0.97);
+    --jac-accent-gradient: linear-gradient(135deg, #1a9cbf 0%, #2ec4e6 50%, #5de0f7 100%);
+    --jac-dark-gradient: linear-gradient(180deg, #0a0f1a 0%, #101a2e 100%);
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--jac-dark);
+    color: var(--jac-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 40px;
+    background: #060a12;
+  }
+  .topbar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: var(--jac-white);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .topbar a:hover {
+    background: var(--jac-blue);
+    transform: scale(1.15);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 22px 40px;
+    background: linear-gradient(180deg, #0d1424 0%, #0a0f1a 100%);
+    border-bottom: 1px solid rgba(26, 156, 191, 0.15);
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--jac-accent-gradient);
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .jac-logo-svg {
+    width: 70px;
+    height: auto;
+  }
+  .header-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+  }
+  .header-tagline {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--jac-gray);
+    letter-spacing: 0.02em;
+  }
+  .header-tagline strong {
+    color: var(--jac-cyan);
+    font-weight: 600;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 5% 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(10,15,26,0.92) 0%, rgba(10,15,26,0.65) 45%, rgba(10,15,26,0.3) 65%, rgba(10,15,26,0.15) 100%),
+      linear-gradient(180deg, rgba(10,15,26,0.4) 0%, transparent 30%, transparent 70%, rgba(10,15,26,0.7) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .hero-text {
+    flex: 1;
+    max-width: 560px;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--jac-cyan);
+    background: rgba(26, 156, 191, 0.12);
+    border: 1px solid rgba(46, 196, 230, 0.25);
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: rgba(240, 244, 248, 0.85);
+    animation: fadeSlideUp 0.8s ease 0.1s both;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 6px;
+    animation: fadeSlideUp 0.8s ease 0.2s both;
+    background: linear-gradient(135deg, #fff 30%, var(--jac-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 500;
+    color: var(--jac-blue-light);
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.8s ease 0.3s both;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 30px;
+    animation: fadeSlideUp 0.8s ease 0.35s both;
+  }
+  .price-tag {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--jac-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .price-value {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 800;
+    color: #fff;
+    position: relative;
+  }
+  .price-value::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 3px;
+    background: var(--jac-accent-gradient);
+    border-radius: 2px;
+  }
+  .price-asterisk {
+    font-size: 13px;
+    color: var(--jac-gray);
+    font-weight: 400;
+  }
+  .price-model {
+    font-size: 14px;
+    color: var(--jac-blue-light);
+    font-weight: 600;
+    background: rgba(26,156,191,0.12);
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+
+  .hero-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+    animation: fadeSlideUp 0.8s ease 0.4s both;
+  }
+  .hero-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    color: rgba(240, 244, 248, 0.8);
+    font-weight: 400;
+  }
+  .feature-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--jac-blue);
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--jac-blue-glow);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(26, 156, 191, 0.1);
+    border: 1px solid rgba(46, 196, 230, 0.2);
+    border-radius: 40px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--jac-cyan);
+    animation: fadeSlideUp 0.8s ease 0.5s both;
+    transition: background 0.3s;
+  }
+  .hero-badge:hover {
+    background: rgba(26, 156, 191, 0.2);
+  }
+  .badge-icon {
+    font-size: 16px;
+  }
+
+  /* ── FORM CARD ── */
+  .form-card {
+    flex-shrink: 0;
+    width: 380px;
+    background: var(--jac-card-bg);
+    border-radius: 16px;
+    padding: 36px 32px 32px;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.4),
+      0 0 60px rgba(26, 156, 191, 0.08);
+    animation: fadeSlideLeft 0.9s ease 0.3s both;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--jac-accent-gradient);
+  }
+
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--jac-dark);
+    text-align: center;
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .form-subtitle {
+    font-size: 13px;
+    color: #6b7a94;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3a4a64;
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #dce3ed;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--jac-dark);
+    background: #f8fafc;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder {
+    color: #a0aec0;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--jac-blue);
+    box-shadow: 0 0 0 3px rgba(26, 156, 191, 0.12);
+    background: #fff;
+  }
+  .form-group select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a94' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+  }
+
+  .form-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--jac-accent-gradient);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(26, 156, 191, 0.35);
+  }
+  .form-submit:active {
+    transform: translateY(0);
+  }
+
+  .form-disclaimer {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #8a9ab5;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--jac-blue);
+    background: var(--jac-accent-gradient);
+    text-align: center;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideLeft {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 920px) {
+    .hero {
+      min-height: auto;
+      padding: 40px 5%;
+    }
+    .hero-content {
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-text {
+      max-width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-features li {
+      justify-content: center;
+    }
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+    }
+    .hero-price-row {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 480px) {
+    .topbar { padding: 8px 20px; }
+    .header { padding: 16px 20px; gap: 14px; }
+    .header-tagline { font-size: 13px; }
+    .form-card { padding: 28px 22px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="#" aria-label="Facebook">
+    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+  </a>
+  <a href="#" aria-label="Instagram">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a href="#" aria-label="YouTube">
+    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+  </a>
+  <a href="#" aria-label="LinkedIn">
+    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <!-- JAC Logo -->
+    <svg class="jac-logo-svg" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="jacGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1a9cbf"/>
+          <stop offset="100%" stop-color="#5de0f7"/>
+        </linearGradient>
+      </defs>
+      <text x="4" y="30" font-family="Outfit, sans-serif" font-weight="900" font-size="32" fill="url(#jacGrad)" letter-spacing="3">JAC</text>
+    </svg>
+  </div>
+  <div class="header-divider"></div>
+  <div class="header-tagline">
+    <strong>Conéctate</strong> arranca sin drama.
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="/mnt/user-data/uploads/ChatGPT_Image_21_may_2026__08_57_52_a_m_.png" alt="JAC JS6 PHEV - Híbrido Enchufable" />
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-label">All New · Modelo 2027</span>
+      <p class="hero-headline">DESPIERTA TU DUALIDAD</p>
+      <h1 class="hero-title">JS6 PHEV</h1>
+      <p class="hero-subtitle">Híbrido Enchufable</p>
+
+      <div class="hero-price-row">
+        <span class="price-tag">Precio desde</span>
+        <span class="price-value">$25.990<sup class="price-asterisk">*</sup></span>
+        <span class="price-model">Modelo 2027</span>
+      </div>
+
+      <ul class="hero-features">
+        <li><span class="feature-dot"></span>Tecnología híbrida enchufable de última generación</li>
+        <li><span class="feature-dot"></span>Diseño futurista con líneas aerodinámicas</li>
+        <li><span class="feature-dot"></span>Red de servicio técnico a nivel nacional</li>
+      </ul>
+
+      <div class="hero-badge">
+        <span class="badge-icon">⚡</span>
+        Conéctate, arranca sin drama
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card">
+      <h2 class="form-title">Solicita más información<br>ahora mismo</h2>
+      <p class="form-subtitle">Déjanos tus datos y te contactamos</p>
+
+      <div class="form-group">
+        <label for="nombre">Nombre completo*</label>
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre completo" required>
+      </div>
+      <div class="form-group">
+        <label for="cedula">Cédula*</label>
+        <input type="text" id="cedula" placeholder="Ingresa tu cédula" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Correo electrónico*</label>
+        <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+      </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono celular*</label>
+        <input type="tel" id="telefono" placeholder="09XX XXX XXXX" required>
+      </div>
+      <div class="form-group">
+        <label for="ciudad">Ciudad*</label>
+        <select id="ciudad" required>
+          <option value="" disabled selected>Selecciona tu ciudad</option>
+          <option>Quito</option>
+          <option>Guayaquil</option>
+          <option>Cuenca</option>
+          <option>Ambato</option>
+          <option>Manta</option>
+          <option>Santo Domingo</option>
+          <option>Machala</option>
+          <option>Loja</option>
+          <option>Riobamba</option>
+          <option>Otra</option>
+        </select>
+      </div>
+
+      <button class="form-submit" type="button" onclick="handleSubmit()">Solicitar cotización</button>
+
+      <p class="form-disclaimer">*Precio referencial. Aplican términos y condiciones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Todos los derechos reservados 2026 © JAC Motors Ecuador
+</footer>
+
+<script>
+function handleSubmit() {
+  const btn = document.querySelector('.form-submit');
+  const original = btn.textContent;
+  btn.textContent = '¡Enviado! Te contactaremos pronto';
+  btn.style.background = 'linear-gradient(135deg, #0d7a3e 0%, #15b85a 100%)';
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
